@@ -1,3 +1,4 @@
+import 'package:flutter_course/bmi_calculator/bmi_screen.dart';
 import 'package:flutter_course/dice_app/dice_screen.dart';
 import 'package:flutter_course/im_rich/im_rich.dart';
 import 'package:flutter_course/quiz_app/quiz_screen.dart';
@@ -80,7 +81,7 @@ class CourseAppItem {
       subtitle: "7-сабак. Дене салмактын индекси",
       icon: Icons.monitor_weight_outlined,
       color: Color(0xff2563eb),
-      pageBuilder: (_) => const CounterScreen(),
+      pageBuilder: (_) => const BmiScreen(),
     ),
     CourseAppItem(
       id: 8,
