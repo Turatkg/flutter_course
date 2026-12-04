@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
-
 // StatelessWidget - ичиндеги маалыматтары өзгөрбөгөн (статикалык) экрандар үчүн колдонулат
+import 'package:material_ui/material_ui.dart';
+
 class SecondPage extends StatelessWidget {
   // Биринчи экрандан (CounterScreen) жөнөтүлгөн санды кабыл алуучу өзгөрмө
   final int count;
@@ -43,4 +43,3 @@ class SecondPage extends StatelessWidget {
     );
   }
 }
-

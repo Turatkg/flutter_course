@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_course/counter_app/second_page.dart';
+import 'package:material_ui/material_ui.dart';
 
 // StatefulWidget - абалы (ичиндеги маалыматтары, сандары) өзгөрүп туруучу экрандар үчүн колдонулат.
 class CounterScreen extends StatefulWidget {
@@ -66,8 +66,9 @@ class _CounterScreenState extends State<CounterScreen> {
                   ),
                 ),
               ),
-              const SizedBox(height: 20), // Контейнер менен баскычтардын ортосундагы боштук (аралык)
-
+              const SizedBox(
+                height: 20,
+              ), // Контейнер менен баскычтардын ортосундагы боштук (аралык)
               // Row - баскычтарды туурасынан (горизонталдуу) бир катарга тизет
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -87,7 +88,6 @@ class _CounterScreenState extends State<CounterScreen> {
                     ),
                   ),
                   const SizedBox(width: 30), // Эки баскычтын ортосундагы боштук
-
                   // 2) Санды 1ге көбөйтүүчү плюс баскычы (+) ушул жерден жасалды
                   SizedBox(
                     width: 70,
@@ -111,4 +111,3 @@ class _CounterScreenState extends State<CounterScreen> {
     );
   }
 }
-

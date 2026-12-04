@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_course/visit_card/contact_card_widget.dart';
+import 'package:material_ui/material_ui.dart';
 
 class VisitCardScreen extends StatelessWidget {
   const VisitCardScreen({super.key});

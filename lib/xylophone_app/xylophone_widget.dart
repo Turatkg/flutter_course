@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class XylophoneWidget extends StatelessWidget {
   // Баскычтын түсүн ушуну менен белгилейбиз

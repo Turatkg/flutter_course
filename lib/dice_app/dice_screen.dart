@@ -1,7 +1,7 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_course/dice_app/dice_widget.dart';
+import 'package:material_ui/material_ui.dart';
 
 class DiceScreen extends StatefulWidget {
   const DiceScreen({super.key});

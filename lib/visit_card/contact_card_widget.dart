@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
-
 // Эмне үчүн биз өзүбүз жаңы Виджет түзөбүз? (DRY - Don't Repeat Yourself принциби)
 // Өзүбүз виджет түзүп алсак, код кыска жана окумдуу болот. Бир файлдын ичинде толтуруп код жазбай, виджеттерди өзүнчө файлга чыгарып алабыз.
+
+import 'package:material_ui/material_ui.dart';
 
 class ContactCardWidget extends StatelessWidget {
   // Виджет сырттан кабыл ала турган өзгөрмөлөр.

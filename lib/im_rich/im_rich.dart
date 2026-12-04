@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Бул бетте Counter App сыяктуу сан же бир нерсе өзгөрбөгөнү үчүн, жөн гана сүрөт жана коз экран болгондуктан StatelessWidget жетиштүү.
 class ImRichScreen extends StatelessWidget {

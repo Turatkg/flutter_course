@@ -1,11 +1,12 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_course/dice_app/dice_screen.dart';
 import 'package:flutter_course/im_rich/im_rich.dart';
 import 'package:flutter_course/quiz_app/quiz_screen.dart';
 import 'package:flutter_course/visit_card/visit_card_screen.dart';
 import 'package:flutter_course/xylophone_app/xylophone_screen.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../counter_app/counter_screen.dart';
+import '../weather_app/weather_screen.dart';
 
 class CourseAppItem {
   final int id;
@@ -87,7 +88,7 @@ class CourseAppItem {
       subtitle: "8-сабак. Аба ырайы",
       icon: Icons.wb_sunny_outlined,
       color: Color(0xff2563eb),
-      pageBuilder: (_) => const CounterScreen(),
+      pageBuilder: (_) => WeatherScreen(),
     ),
     CourseAppItem(
       id: 9,
