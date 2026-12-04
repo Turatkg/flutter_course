@@ -38,6 +38,7 @@ dependencies:
   audioplayers: ^6.8.1
   http: ^1.6.0
   material_ui: ^1.11.1
+  geolocator: ^14.1.2
   
 
 dev_dependencies:
@@ -68,6 +69,7 @@ flutter:
     - assets/visit_card/images/
     - assets/dice_app/images/
     - assets/xylophone/
+    - assets/weather_app/
 
   #   - images/a_dot_ham.jpeg
 

@@ -27,7 +27,10 @@ class WeatherModel {
 
   // OpenWeather REST API ден келген Json ду Дарт объектке айлантуучу фабрикалык конструктор. (factory constructor);
 
-  factory WeatherModel.fromJson(Map<String, dynamic> json) {
+  factory WeatherModel.fromJson(
+    Map<String, dynamic> json, {
+    List<HourlyForecast>? hourlyForecast,
+  }) {
     // Өлкөнүн коду келет, аны биз аталышка айландырып алабыз.
     final String rawCountry = json['sys']?['country'] ?? 'Kyrgyzstan';
     final String countryName = (rawCountry == 'KG') ? 'Kyrgyzstan' : rawCountry;
@@ -36,9 +39,14 @@ class WeatherModel {
         (json['wind']?['speed'] as num?)?.toDouble() ?? 5.3;
     final double windSpeedKmh = (rawWindSpeed * 3.6).roundToDouble();
 
-    String rain = '3cm';
-    if (json['rain'] != null && json['rain']['1h'] != null) {
-      rain = '${json['rain']['1h']}mm';
+    // Чыныгы APIден келген жаан-чачын өлчөмүн окуйбуз (эгер жамгыр жок болсо 0mm)
+    String rain = '0mm';
+    if (json['rain'] != null) {
+      if (json['rain']['1h'] != null) {
+        rain = '${json['rain']['1h']}mm';
+      } else if (json['rain']['3h'] != null) {
+        rain = '${json['rain']['3h']}mm';
+      }
     }
 
     final double temp = (json['main']?['temp'] as num?)?.toDouble() ?? 19.0;
@@ -53,7 +61,9 @@ class WeatherModel {
       rainFall: rain,
       humidity: hum,
       date: _formatCurrentDate(),
-      hourlyForecast: HourlyForecast.defaultList(baseTemp: temp.round()),
+      hourlyForecast: (hourlyForecast != null && hourlyForecast.isNotEmpty)
+          ? hourlyForecast
+          : HourlyForecast.defaultList(baseTemp: temp.round()),
       windSpeed: windSpeedKmh,
     );
   }
@@ -70,7 +80,7 @@ class WeatherModel {
       temperature: 19.0,
       condition: 'Rainy',
       rainFall: '3cm',
-      windSpeed: 4.0,
+      windSpeed: 19.0,
       humidity: 64,
       date: 'Tue, Jun 30',
       hourlyForecast: HourlyForecast.defaultList(baseTemp: 19),
@@ -90,7 +100,7 @@ class WeatherModel {
       'Jul',
       'Aug',
       'Sep',
-      'Okt',
+      'Oct',
       'Nov',
       'Dec',
     ];
@@ -98,12 +108,12 @@ class WeatherModel {
   }
 }
 
-// Cааттык аба ырайынын модели
+// Сааттык аба ырайынын модели
 
 class HourlyForecast {
   final String time; // "now" "13:00" "14:00"
-  final int temperature; // 19.0
-  final String weatherType; // 'rain' 'sun'
+  final int temperature; // 19
+  final String weatherType; // 'cloud_sun', 'sun', 'cloud', 'rain'
   final bool isCurrent; // Учурдагы убакыт активдүү баскыч сыяктуу болуп турат
 
   const HourlyForecast({
@@ -113,13 +123,81 @@ class HourlyForecast {
     required this.isCurrent,
   });
 
+  // OpenWeather API'нин /forecast жообунан бир сааттык элементти түзүүчү фабрика
+  factory HourlyForecast.fromJson(Map<String, dynamic> json) {
+    final int dtSeconds = (json['dt'] as num?)?.toInt() ?? 0;
+    final DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(
+      dtSeconds * 1000,
+    ).toLocal();
+    final String formattedHour =
+        '${dateTime.hour.toString().padLeft(2, '0')}:00';
+    final int temp =
+        ((json['main']?['temp'] as num?)?.toDouble() ?? 19.0).round();
+    final String mainCondition = json['weather']?[0]?['main'] ?? 'Clouds';
+
+    return HourlyForecast(
+      time: formattedHour,
+      temperature: temp,
+      weatherType: mapConditionToType(mainCondition),
+      isCurrent: false,
+    );
+  }
+
+  // OpenWeather абалынын аталышын ассет иконканын түрүнө айландыруучу жардамчы функция
+  static String mapConditionToType(String condition) {
+    final cond = condition.toLowerCase();
+    if (cond.contains('sun') || cond.contains('clear')) {
+      return 'sun';
+    } else if (cond.contains('rain') ||
+        cond.contains('drizzle') ||
+        cond.contains('thunder') ||
+        cond.contains('storm')) {
+      return 'rain';
+    } else if (cond.contains('few') || cond.contains('partly')) {
+      return 'cloud_sun';
+    } else {
+      return 'cloud';
+    }
+  }
+
+  // Скриншоттогудай сааттык карточкалардын резервдик тизмеси
   static List<HourlyForecast> defaultList({int baseTemp = 19}) {
     return [
       HourlyForecast(
         time: 'now',
         temperature: baseTemp,
-        weatherType: 'rain',
+        weatherType: 'cloud_sun',
         isCurrent: true,
+      ),
+      HourlyForecast(
+        time: '13:00',
+        temperature: baseTemp + 2,
+        weatherType: 'sun',
+        isCurrent: false,
+      ),
+      HourlyForecast(
+        time: '14:00',
+        temperature: baseTemp + 1,
+        weatherType: 'sun',
+        isCurrent: false,
+      ),
+      HourlyForecast(
+        time: '15:00',
+        temperature: baseTemp + 1,
+        weatherType: 'cloud',
+        isCurrent: false,
+      ),
+      HourlyForecast(
+        time: '16:00',
+        temperature: baseTemp,
+        weatherType: 'cloud',
+        isCurrent: false,
+      ),
+      HourlyForecast(
+        time: '17:00',
+        temperature: baseTemp - 1,
+        weatherType: 'rain',
+        isCurrent: false,
       ),
     ];
   }

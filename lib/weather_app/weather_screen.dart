@@ -2,6 +2,7 @@
 // StatefulWidget - колдонобуз, анткени бул бетте көп маалымат өзгөрүп турат.
 // локация баскычы басылганда экран жаңы маалыматтар менен кайрадан курулат, же кайрадан түзүлөт.
 
+import 'package:geolocator/geolocator.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_course/weather_app/constants/app_colors.dart';
 import 'package:flutter_course/weather_app/models/weather_model.dart';
@@ -47,28 +48,87 @@ class _WeatherScreenState extends State<WeatherScreen> {
     });
   }
 
-  // Учурдагы турган жердин аба ырайын ЖПС аркылуу алуу
+  // Учурдагы турган жердин аба ырайын телефондун чыныгы GPS локациясы аркылуу алуу
   Future<void> _loadWeatherByLocation() async {
     setState(() {
       _isloading = true;
     });
 
-    // резерв катары Бишкектин координаттары менен сурайт.
-    final weatherData = await WeatherService.getweatherByCoordinates();
+    try {
+      // 1. Телефондо локация (GPS) кызматы күйүп турганын текшеребиз
+      final bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
+      if (!serviceEnabled) {
+        setState(() => _isloading = false);
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Телефондун локация (GPS) кызматын күйгүзүңүз!'),
+              backgroundColor: Colors.redAccent,
+            ),
+          );
+        }
+        return;
+      }
 
-    setState(() {
-      _weather = weatherData;
-      _isloading = false;
-    });
+      // 2. Локацияга уруксат бар-жогун текшеребиз, жок болсо сурайбыз
+      LocationPermission permission = await Geolocator.checkPermission();
+      if (permission == LocationPermission.denied) {
+        permission = await Geolocator.requestPermission();
+      }
 
-    if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Учурдагы жайгашкан жериңиздин аба ырайы көрсөтүлдү!'),
-          duration: Duration(seconds: 3),
-          backgroundColor: Color(0xff0284c7),
+      if (permission == LocationPermission.denied ||
+          permission == LocationPermission.deniedForever) {
+        setState(() => _isloading = false);
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Локацияны алууга уруксат берилген жок!'),
+              backgroundColor: Colors.redAccent,
+            ),
+          );
+        }
+        return;
+      }
+
+      // 3. Телефондун чыныгы координаттарын (lat, lon) алабыз
+      final Position position = await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.low,
         ),
       );
+
+      // 4. Ошол чыныгы координаттар боюнча APIден аба ырайын сурайбыз
+      final weatherData = await WeatherService.getweatherByCoordinates(
+        lat: position.latitude,
+        lon: position.longitude,
+      );
+
+      setState(() {
+        _weather = weatherData;
+        _isloading = false;
+      });
+
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              'Учурдагы жайгашкан жериңиз: ${weatherData.cityName}',
+            ),
+            duration: const Duration(seconds: 3),
+            backgroundColor: const Color(0xff0284c7),
+          ),
+        );
+      }
+    } catch (e) {
+      setState(() => _isloading = false);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Локацияны аныктоодо ката кетти. Кайра аракет кылыңыз.'),
+            backgroundColor: Colors.redAccent,
+          ),
+        );
+      }
     }
   }
 
@@ -106,14 +166,13 @@ class _WeatherScreenState extends State<WeatherScreen> {
           ),
         ),
         child: SafeArea(
-          child: SingleChildScrollView(
-            physics: const BouncingScrollPhysics(),
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // үстүнкү панелди жасап алабыз. Издөө, локация дегендер болот
-                Row(
+          child: Column(
+            children: [
+              // Үстүнкү панел (Издөө жана локация баскычтары) — SingleChildScrollView'дан сыртта турат,
+              // ошондуктан экран ылдый скролл болгондо да эч качан жоголуп кетпей, дайыма көрүнүп турат!
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     // Эң сол тараптагы издөө баскычы
@@ -139,130 +198,142 @@ class _WeatherScreenState extends State<WeatherScreen> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 12),
-                // Шаардын жана өлкөнүн аталышын алып келебиз
-                Text(
-                  '${_weather.cityName}, \n${_weather.country}',
-                  style: const TextStyle(
-                    fontSize: 36,
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.textDark,
-                    height: 1.5,
+              ),
+
+              // Калган негизги бөлүк скролл болот
+              Expanded(
+                child: SingleChildScrollView(
+                  physics: const BouncingScrollPhysics(),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 4,
                   ),
-                ),
-                const SizedBox(height: 4),
-
-                // Ошол күндүн датасын чыгарабыз
-                Text(
-                  _weather.date,
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.textDark,
-                  ),
-                ),
-
-                const SizedBox(height: 16),
-
-                // Аба ырайынын температурасы жана биз жасаган виджеттен келе турган иллюстрация
-                if (_isloading)
-                  const SizedBox(
-                    height: 140,
-                    child: Center(
-                      child: CircularProgressIndicator(
-                        color: AppColors.textDark,
-                      ),
-                    ),
-                  )
-                else
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisAlignment: MainAxisAlignment.center,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // Аба ырайынын абалына жараша автоматтык түрдө өзгөрүүчү иллюстрация
-                      WeatherArtWidget(condition: _weather.condition),
-                      const SizedBox(width: 20),
-                      // Температура жана аба ырайынын абалы
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              Text(
-                                '${_weather.temperature.round()}',
-                                style: const TextStyle(
-                                  fontSize: 76,
-                                  fontWeight: FontWeight.bold,
-                                  color: AppColors.textDark,
-                                  height: 1.0,
-                                ),
-                              ),
-                              const Padding(
-                                padding: EdgeInsets.only(
-                                  top: 10.0,
-                                  left: 2.0,
-                                ), // Белгини бир аз ылдый же оңго жылдыруу үчүн
-                                child: Text(
-                                  '°C',
-                                  style: TextStyle(
-                                    fontSize: 24,
-                                    fontWeight: FontWeight.bold,
-                                    color: AppColors.textDark,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
+                      // Шаардын жана өлкөнүн аталышын алып келебиз
+                      Text(
+                        '${_weather.cityName},\n${_weather.country}',
+                        style: const TextStyle(
+                          fontSize: 34,
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.textDark,
+                          height: 1.15,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
 
-                          Text(
-                            _weather.condition,
-                            style: TextStyle(
-                              fontSize: 22,
-                              fontWeight: FontWeight.w600,
+                      // Ошол күндүн датасын чыгарабыз
+                      Text(
+                        _weather.date,
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.textDark,
+                        ),
+                      ),
+
+                      const SizedBox(height: 12),
+
+                      // Аба ырайынын температурасы жана биз жасаган виджеттен келе турган иллюстрация
+                      if (_isloading)
+                        const SizedBox(
+                          height: 165,
+                          child: Center(
+                            child: CircularProgressIndicator(
                               color: AppColors.textDark,
                             ),
                           ),
-                        ],
+                        )
+                      else
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            // Аба ырайынын абалына жараша автоматтык түрдө өзгөрүүчү чоң иллюстрация
+                            WeatherArtWidget(
+                              condition: _weather.condition,
+                              size: 165,
+                            ),
+                            const SizedBox(width: 12),
+                            // Температура жана аба ырайынын абалы
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      '${_weather.temperature.round()}',
+                                      style: const TextStyle(
+                                        fontSize: 74,
+                                        fontWeight: FontWeight.bold,
+                                        color: AppColors.textDark,
+                                        height: 1.0,
+                                      ),
+                                    ),
+                                    // °C белгиси сандын ортосунда эмес, так жогору бурчунда (superscript) турат
+                                    Transform.translate(
+                                      offset: const Offset(2, -10),
+                                      child: const Text(
+                                        '°C',
+                                        style: TextStyle(
+                                          fontSize: 22,
+                                          fontWeight: FontWeight.w500,
+                                          color: AppColors.textDark,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  _weather.condition,
+                                  style: const TextStyle(
+                                    fontSize: 22,
+                                    fontWeight: FontWeight.w500,
+                                    color: AppColors.textDark,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+
+                      const SizedBox(height: 14),
+                      // аба ырайынын деталь көрсөткүчтөрүн ушул жерге алып келебиз.
+                      // Жаан чачын виджети (ассетстеги umbrella.png сүрөтү менен)
+                      WeatherDetailCard(
+                        assetPath: 'assets/weather_app/umbrella.png',
+                        title: 'RainFall',
+                        value: _weather.rainFall,
                       ),
+
+                      // Батыштан соккон желдин ылдамдыгы (ассетстеги wind.png сүрөтү менен)
+                      WeatherDetailCard(
+                        assetPath: 'assets/weather_app/wind.png',
+                        title: 'Wind',
+                        value: '${_weather.windSpeed.round()}km/h',
+                      ),
+
+                      // Аба ырайынын нымдуулугу (ассетстеги drop.png сүрөтү менен)
+                      WeatherDetailCard(
+                        assetPath: 'assets/weather_app/drop.png',
+                        title: 'Humidity',
+                        value: '${_weather.humidity}%',
+                      ),
+
+                      const SizedBox(height: 14),
+
+                      // Сааттык аба ырайынын көрсөткүчү
+                      HourlyForecastWidget(hourlyList: _weather.hourlyForecast),
+
+                      const SizedBox(height: 12),
                     ],
                   ),
-
-                SizedBox(height: 20),
-                // аба ырайынын деталь көрсөткүчтөрүн ушул жерге алып келебиз.
-                // Жаан чачын виджети
-
-                WeatherDetailCard(
-                  icon: Icons.beach_access_rounded,
-                  iconColor: AppColors.rainIcon,
-
-                  title: 'RainFall',
-                  value: _weather.rainFall,
                 ),
-
-                // Батыштан соккон желдин ылдамдыгы
-                WeatherDetailCard(
-                  icon: Icons.air_rounded,
-                  iconColor: AppColors.windIcon,
-                  title: 'Wind',
-                  value: '${_weather.windSpeed.round()}km/h',
-                ),
-
-                // Аба ырайынын нымдуулугу
-                WeatherDetailCard(
-                  icon: Icons.water_drop_rounded,
-                  iconColor: AppColors.humitidyIcon,
-                  title: 'Humidity',
-                  value: '${_weather.humidity}%',
-                ),
-
-                const SizedBox(height: 18),
-
-                // Саттык аба ырайынын көрсөткүчү
-                HourlyForecastWidget(hourlyList: _weather.hourlyForecast),
-
-                const SizedBox(height: 16),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

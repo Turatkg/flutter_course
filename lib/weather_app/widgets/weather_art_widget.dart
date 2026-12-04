@@ -3,14 +3,29 @@ import 'package:material_ui/material_ui.dart';
 // Динамыкалык аба ырайынын иллюстрациялык сүрөттөрүнүн виджетин жасайбыз
 
 class WeatherArtWidget extends StatelessWidget {
-  // аба ырайынын негизги абалдары (Clear, Rain, Clouds, Show, Thenderstrom ж.б.)
+  // аба ырайынын негизги абалдары (Clear, Rain, Clouds, Snow, Thunderstorm ж.б.)
   final String condition;
   final double size;
 
-  const WeatherArtWidget({super.key, required this.condition, this.size = 140});
+  // Эгер true болсо assets/weather_app/ папкасындагы даяр сүрөттөрдү колдонот.
+  // Эгер false болсо, төмөндө код менен тартылган эски виджеттерди көрсөтөт (код сакталып турат).
+  final bool useAssets;
+
+  const WeatherArtWidget({
+    super.key,
+    required this.condition,
+    this.size = 140,
+    this.useAssets = true,
+  });
 
   @override
   Widget build(BuildContext context) {
+    // Демейки абалда ассетстеги даяр иконкаларды көрсөтөбүз
+    if (useAssets) {
+      return _buildAssetIcon(size);
+    }
+
+    // Код менен тартылган мурунку иконкалар (өчүрүлгөн жок, резерв катары сакталып турат)
     final cond = condition.toLowerCase();
 
     // ачык аба ырайы (Sunny / clear)
@@ -33,6 +48,41 @@ class WeatherArtWidget extends StatelessWidget {
     else {
       return _buildRainy(size);
     }
+  }
+
+  // Ассетстеги сүрөттөрдү аба ырайынын абалына жараша тандап көрсөтүүчү метод
+  Widget _buildAssetIcon(double size) {
+    final cond = condition.toLowerCase();
+    String assetPath;
+
+    if (cond.contains('sun') || cond.contains('clear')) {
+      // Ачык, күнөстүү аба ырайы
+      assetPath = 'assets/weather_app/sun.png';
+    } else if (cond.contains('thunder') || cond.contains('storm')) {
+      // Бороондуу же нөшөрлүү жамгыр
+      assetPath = 'assets/weather_app/rainy.png';
+    } else if (cond.contains('rain') || cond.contains('drizzle')) {
+      // Жамгырлуу аба ырайы (скриншоттогу күн, булут жана тамчылар)
+      assetPath = 'assets/weather_app/cludy.png';
+    } else if (cond.contains('overcast') || cond.contains('mist') || cond.contains('fog')) {
+      // Калың булуттуу же тумандуу аба ырайы
+      assetPath = 'assets/weather_app/cloud.png';
+    } else if (cond.contains('cloud')) {
+      // Жарым-жартылай булуттуу (күн жана булут)
+      assetPath = 'assets/weather_app/cloud_sun.png';
+    } else {
+      // Демейки сүрөт
+      assetPath = 'assets/weather_app/cludy.png';
+    }
+
+    return SizedBox(
+      width: size,
+      height: size,
+      child: Image.asset(
+        assetPath,
+        fit: BoxFit.contain,
+      ),
+    );
   }
 
   Widget _buildSunny(double size) {

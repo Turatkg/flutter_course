@@ -6,16 +6,18 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_course/weather_app/constants/app_colors.dart';
 
 class WeatherDetailCard extends StatelessWidget {
-  final IconData icon; // Карточкадагы иконка (кол чатыр, шамал, тамчы)
-  final Color iconColor; // Иконканын өңү
+  final IconData? icon; // Резервдик иконка (эгер сүрөт берилбесе)
+  final Color? iconColor; // Иконканын өңү
+  final String? assetPath; // Ассетстеги даяр иконканын дареги (мисалы: umbrella.png)
   // final Color iconBgColor; // Иконканын аркасынын өңү.
   final String title; // Аталышы
   final String value; // Мааниси ("3см")
 
   const WeatherDetailCard({
     super.key,
-    required this.icon,
-    required this.iconColor,
+    this.icon,
+    this.iconColor,
+    this.assetPath,
     // required this.iconBgColor,
     required this.title,
     required this.value,
@@ -28,7 +30,7 @@ class WeatherDetailCard extends StatelessWidget {
       // margin - карточкалардын ортосундагы сырткы аралык
       margin: const EdgeInsets.symmetric(vertical: 5),
       // padding - карточкалардын ичиндеги маалыматтардын боштук аралыгы.
-      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
 
       decoration:
           // бул карточканын стили (фону, четин тегеректөө, жээгиндеги сызыктары)
@@ -39,15 +41,20 @@ class WeatherDetailCard extends StatelessWidget {
           ),
       child: Row(
         children: [
-          // биринчи контейнер бул тегерек түстүү фондогу инонка
+          // Биринчи контейнер - ак фондогу ассет иконка (же резервдик Icon)
           Container(
             width: 45,
             height: 45,
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               color: Color(0xffffffff),
               shape: BoxShape.circle,
             ),
-            child: Icon(icon, color: iconColor, size: 24),
+            child: assetPath != null
+                ? Padding(
+                    padding: const EdgeInsets.all(9),
+                    child: Image.asset(assetPath!, fit: BoxFit.contain),
+                  )
+                : Icon(icon, color: iconColor, size: 24),
           ),
           const SizedBox(width: 16),
           // Карточканын аталышын. (Rainfall, Wind)
