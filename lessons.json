@@ -55,7 +55,7 @@
       "subtitle": "7-сабак. Дене салмагынын индекси",
       "icon": "monitor_weight",
       "folder": "bmi_calculator",
-      "status": "soon"
+      "status": "done"
     },
     {
       "id": 8,
@@ -63,7 +63,7 @@
       "subtitle": "8-сабак. Аба ырайы",
       "icon": "wb_sunny",
       "folder": "weather_app",
-      "status": "soon"
+      "status": "done"
     },
     {
       "id": 9,
