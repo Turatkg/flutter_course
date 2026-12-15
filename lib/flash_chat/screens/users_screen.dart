@@ -21,6 +21,9 @@ class _UsersScreenState extends State<UsersScreen> {
   final _chatService = ChatService();
   final _searchController = TextEditingController();
 
+  /// Колдонуучулар агымын `initState()` ичинде 1 жолу түзөбүз (издөөдө кайра туташпашы үчүн).
+  late final Stream<List<UserProfileModel>> _usersStream;
+
   String _searchQuery = '';
 
   @override
@@ -28,6 +31,7 @@ class _UsersScreenState extends State<UsersScreen> {
     super.initState();
     // Кирген колдонуучунун профили `profiles` таблицасында бар экенин камсыздайт
     _authService.ensureProfile();
+    _usersStream = _chatService.usersStream();
   }
 
   @override
@@ -36,7 +40,105 @@ class _UsersScreenState extends State<UsersScreen> {
     super.dispose();
   }
 
+  /// Чыгуудан мурун колдонуучудан тастыктоо сурайт.
   Future<void> _handleSignOut() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) {
+        return Dialog(
+          backgroundColor: Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(24),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(24, 28, 24, 20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 64,
+                  height: 64,
+                  decoration: BoxDecoration(
+                    color: Colors.redAccent.withValues(alpha: 0.12),
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(
+                    Icons.logout_rounded,
+                    color: Colors.redAccent,
+                    size: 32,
+                  ),
+                ),
+                const SizedBox(height: 18),
+                const Text(
+                  'Аккаунттан чыгуу',
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                    color: ChatColors.textDark,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                const Text(
+                  'Чын эле Flash Chat аккаунтуңуздан чыккыңыз келеби?',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: ChatColors.textMuted,
+                    height: 1.4,
+                  ),
+                ),
+                const SizedBox(height: 24),
+                Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: () => Navigator.pop(dialogContext, false),
+                        style: OutlinedButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(vertical: 13),
+                          side: const BorderSide(color: Color(0xFFCBD5E1)),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                        ),
+                        child: const Text(
+                          'Жок, калуу',
+                          style: TextStyle(
+                            color: ChatColors.textDark,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: ElevatedButton(
+                        onPressed: () => Navigator.pop(dialogContext, true),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.redAccent,
+                          foregroundColor: Colors.white,
+                          elevation: 0,
+                          padding: const EdgeInsets.symmetric(vertical: 13),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                        ),
+                        child: const Text(
+                          'Ооба, чыгуу',
+                          style: TextStyle(fontWeight: FontWeight.w600),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+
+    if (confirmed != true) return;
+
     await _authService.signOut();
     if (!mounted) return;
     Navigator.pop(context);
@@ -136,7 +238,7 @@ class _UsersScreenState extends State<UsersScreen> {
           // Катталган колдонуучулардын реалдуу убакыттагы тизмеси
           Expanded(
             child: StreamBuilder<List<UserProfileModel>>(
-              stream: _chatService.usersStream(),
+              stream: _usersStream,
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
                   return const Center(

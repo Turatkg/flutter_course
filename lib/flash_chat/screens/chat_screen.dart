@@ -22,7 +22,32 @@ class _ChatScreenState extends State<ChatScreen> {
   final _authService = AuthService();
   final _chatService = ChatService();
 
+  /// Stream `build()` ичинде эмес, `initState()` ичинде 1 жолу гана түзүлөт.
+  /// Болбосо `setState()` чакырылган сайын жаңыдан туташып, билдирүү эки жолу көрүнүп калышы мүмкүн.
+  late final Stream<List<MessageModel>> _messagesStream;
+
   bool _isSending = false;
+  bool _isMarkingRead = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _messagesStream = _chatService.messagesStream(peerId: widget.peer.id);
+    _markUnreadAsRead();
+  }
+
+  /// Чатты ачканда же жаңы кат келгенде мага келген каттарды "окулду" деп белгилейт.
+  Future<void> _markUnreadAsRead() async {
+    if (_isMarkingRead) return;
+    _isMarkingRead = true;
+    try {
+      await _chatService.markMessagesAsRead(peerId: widget.peer.id);
+    } catch (error) {
+      debugPrint('markMessagesAsRead катасы: $error');
+    } finally {
+      _isMarkingRead = false;
+    }
+  }
 
   @override
   void dispose() {
@@ -116,7 +141,7 @@ class _ChatScreenState extends State<ChatScreen> {
           children: [
             Expanded(
               child: StreamBuilder<List<MessageModel>>(
-                stream: _chatService.messagesStream(peerId: widget.peer.id),
+                stream: _messagesStream,
                 builder: (context, snapshot) {
                   if (snapshot.connectionState == ConnectionState.waiting) {
                     return const Center(
@@ -140,6 +165,15 @@ class _ChatScreenState extends State<ChatScreen> {
                   }
 
                   final messages = snapshot.data ?? [];
+                  final hasUnreadForMe = messages.any(
+                    (m) => m.receiverId == currentUserId && !m.isRead,
+                  );
+                  if (hasUnreadForMe) {
+                    WidgetsBinding.instance.addPostFrameCallback((_) {
+                      if (mounted) _markUnreadAsRead();
+                    });
+                  }
+
                   if (messages.isEmpty) {
                     return Center(
                       child: Padding(

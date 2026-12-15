@@ -77,14 +77,32 @@ class MessageBubble extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 4),
-                  Text(
-                    _formatTime(message.createdAt),
-                    style: TextStyle(
-                      fontSize: 10,
-                      color: isMe
-                          ? Colors.white.withValues(alpha: 0.78)
-                          : ChatColors.textMuted,
-                    ),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        _formatTime(message.createdAt),
+                        style: TextStyle(
+                          fontSize: 10,
+                          color: isMe
+                              ? Colors.white.withValues(alpha: 0.78)
+                              : ChatColors.textMuted,
+                        ),
+                      ),
+                      if (isMe) ...[
+                        const SizedBox(width: 4),
+                        // 1 галочка — жөнөтүлдү, 2 галочка — кабыл алуучу окуду
+                        Icon(
+                          message.isRead
+                              ? Icons.done_all_rounded
+                              : Icons.done_rounded,
+                          size: 15,
+                          color: message.isRead
+                              ? const Color(0xFF7DD3FC)
+                              : Colors.white.withValues(alpha: 0.78),
+                        ),
+                      ],
+                    ],
                   ),
                 ],
               ),

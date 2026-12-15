@@ -32,6 +32,7 @@ class ChatService {
 
   /// Тандалган колдонуучу (`peerId`) менен болгон жеке чаттын билдирүүлөрүн
   /// реалдуу убакытта (Realtime) алат.
+  /// Бир эле `id` эки жолу көрүнүп калбашы үчүн кайталанмалардан тазалайт.
   Stream<List<MessageModel>> messagesStream({required String peerId}) {
     final myId = _client.auth.currentUser?.id ?? '';
     final roomId = MessageModel.buildRoomId(myId, peerId);
@@ -41,7 +42,17 @@ class ChatService {
         .stream(primaryKey: ['id'])
         .eq('room_id', roomId)
         .order('created_at', ascending: false)
-        .map((rows) => rows.map(MessageModel.fromMap).toList());
+        .map((rows) {
+          final seenIds = <String>{};
+          final uniqueMessages = <MessageModel>[];
+          for (final row in rows) {
+            final message = MessageModel.fromMap(row);
+            if (seenIds.add(message.id)) {
+              uniqueMessages.add(message);
+            }
+          }
+          return uniqueMessages;
+        });
   }
 
   /// Тандалган колдонуучуга (`receiverId`) жаңы билдирүү жөнөтөт.
@@ -70,5 +81,21 @@ class ChatService {
     );
 
     await _client.from(_messagesTable).insert(message.toInsertMap());
+  }
+
+  /// Бул чаттагы мага келген жана али окула элек билдирүүлөрдү
+  /// "окулду" (`is_read = true`) деп белгилейт (2 галочка үчүн).
+  Future<void> markMessagesAsRead({required String peerId}) async {
+    final myId = _client.auth.currentUser?.id;
+    if (myId == null) return;
+
+    final roomId = MessageModel.buildRoomId(myId, peerId);
+
+    await _client
+        .from(_messagesTable)
+        .update({'is_read': true})
+        .eq('room_id', roomId)
+        .eq('receiver_id', myId)
+        .eq('is_read', false);
   }
 }

@@ -20,6 +20,9 @@ class MessageModel {
   /// Жөнөтүлгөн убакыт.
   final DateTime createdAt;
 
+  /// Кабыл алуучу билдирүүнү ачып окуганын билдирет (false = 1 галочка, true = 2 галочка).
+  final bool isRead;
+
   const MessageModel({
     required this.id,
     required this.roomId,
@@ -28,6 +31,7 @@ class MessageModel {
     required this.senderEmail,
     required this.text,
     required this.createdAt,
+    this.isRead = false,
   });
 
   /// Эки колдонуучунун ID'синен дайыма бирдей `room_id` түзөт
@@ -48,6 +52,7 @@ class MessageModel {
       createdAt:
           DateTime.tryParse((map['created_at'] ?? '').toString())?.toLocal() ??
           DateTime.now(),
+      isRead: map['is_read'] == true,
     );
   }
 
@@ -58,6 +63,7 @@ class MessageModel {
       'receiver_id': receiverId,
       'sender_email': senderEmail,
       'text': text,
+      'is_read': isRead,
     };
   }
 }
