@@ -1,5 +1,6 @@
 import 'package:flutter_course/bmi_calculator/bmi_screen.dart';
 import 'package:flutter_course/dice_app/dice_screen.dart';
+import 'package:flutter_course/flash_chat/screens/welcome_screen.dart';
 import 'package:flutter_course/im_rich/im_rich.dart';
 import 'package:flutter_course/quiz_app/quiz_screen.dart';
 import 'package:flutter_course/visit_card/visit_card_screen.dart';
@@ -97,7 +98,7 @@ class CourseAppItem {
       subtitle: "9-сабак. Онлайн чат",
       icon: Icons.chat_bubble_outline,
       color: Color(0xff2563eb),
-      pageBuilder: (_) => const CounterScreen(),
+      pageBuilder: (_) => const FlashChatWelcomeScreen(),
     ),
     CourseAppItem(
       id: 10,

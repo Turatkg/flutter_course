@@ -1,8 +1,17 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'flash_chat/constants/api_keys.dart';
 import 'home/home_page.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Supabase.initialize(
+    url: SupabaseKeys.url,
+    publishableKey: SupabaseKeys.publishableKey,
+  );
+
   runApp(const MyApp());
 }
 
