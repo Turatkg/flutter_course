@@ -1,4 +1,5 @@
 import 'package:flutter_course/bmi_calculator/bmi_screen.dart';
+import 'package:flutter_course/country_quiz/screens/continents_screen.dart';
 import 'package:flutter_course/dice_app/dice_screen.dart';
 import 'package:flutter_course/flash_chat/screens/welcome_screen.dart';
 import 'package:flutter_course/im_rich/im_rich.dart';
@@ -102,11 +103,11 @@ class CourseAppItem {
     ),
     CourseAppItem(
       id: 10,
-      title: "Country Test",
+      title: "Country Quiz",
       subtitle: "10-сабак. Дүйнө өлкөлөрүнүн тестти",
       icon: Icons.public_outlined,
       color: Color(0xff2563eb),
-      pageBuilder: (_) => const CounterScreen(),
+      pageBuilder: (_) => const ContinentsScreen(),
     ),
     CourseAppItem(
       id: 11,

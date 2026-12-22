@@ -71,6 +71,10 @@ flutter:
     - assets/dice_app/images/
     - assets/xylophone/
     - assets/weather_app/
+    - assets/country_quiz/continents/
+    - assets/country_quiz/coutries/europe/
+    - assets/country_quiz/coutries/africa/
+    - assets/country_quiz/coutries/asia/
 
   #   - images/a_dot_ham.jpeg
 
