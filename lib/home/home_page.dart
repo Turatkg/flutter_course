@@ -1,3 +1,5 @@
+import 'package:flutter_course/core/theme/course_colors.dart';
+import 'package:flutter_course/core/theme/course_theme.dart';
 import 'course_app_item.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -11,26 +13,22 @@ class HomePage extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        centerTitle: true,
-        elevation: 0,
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.transparent,
+        centerTitle: false,
         title: const Row(
           children: [
             Icon(
               Icons.flutter_dash_outlined,
-              color: Color(0xff02569b),
-              size: 45,
+              color: CourseColors.primary,
+              size: 36,
             ),
-            SizedBox(width: 15),
-
+            SizedBox(width: 12),
             Text(
               "Flutter Course 2",
               style: TextStyle(
-                fontWeight: FontWeight.w600,
+                fontWeight: FontWeight.w700,
                 fontSize: 20,
-                color: Color(0xff0f172a),
-                letterSpacing: 1,
+                color: CourseColors.textPrimary,
+                letterSpacing: -0.2,
               ),
             ),
           ],
@@ -40,9 +38,9 @@ class HomePage extends StatelessWidget {
             margin: const EdgeInsets.only(right: 16),
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             decoration: BoxDecoration(
-              color: const Color(0xffeff6ff),
-              borderRadius: BorderRadius.circular(15),
-              border: Border.all(color: Color(0xffdbeafe)),
+              color: CourseColors.primarySoft,
+              borderRadius: BorderRadius.circular(CourseRadius.pill),
+              border: Border.all(color: CourseColors.primaryBorder),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -50,7 +48,7 @@ class HomePage extends StatelessWidget {
                 const Icon(
                   Icons.apps_rounded,
                   size: 16,
-                  color: Color(0xff2563eb),
+                  color: CourseColors.primary,
                 ),
                 const SizedBox(width: 6),
                 Text(
@@ -58,7 +56,7 @@ class HomePage extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xff1d4ed8),
+                    color: CourseColors.primaryDark,
                   ),
                 ),
               ],
@@ -72,25 +70,8 @@ class HomePage extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
               child: Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [
-                      Color.fromARGB(255, 169, 193, 234),
-                      Color(0xff0f172a),
-                    ],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                  borderRadius: BorderRadius.circular(20),
-                  boxShadow: [
-                    BoxShadow(
-                      color: const Color(0xff0f172a).withValues(alpha: 0.15),
-                      blurRadius: 16,
-                      offset: const Offset(0, 8),
-                    ),
-                  ],
-                ),
+                padding: const EdgeInsets.all(18),
+                decoration: CourseDecorations.heroCard(),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [

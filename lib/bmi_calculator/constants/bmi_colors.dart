@@ -1,34 +1,19 @@
-// Бул жерде BMI Calculator колдонмосунун бардык түстөрү жайгашат.
-
+import 'package:flutter_course/core/theme/course_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 class BmiColors {
-  // Негизги экрандын кочкул фону
-  static const Color background = Color(0xff211834);
+  static const Color background = CourseColors.background;
+  static const Color cardBackground = CourseColors.surface;
+  static const Color activeCardBackground = CourseColors.primarySoft;
+  static const Color activeCardBorder = CourseColors.primary;
+  static const Color accentPink = CourseColors.primary;
+  static const Color counterButton = CourseColors.primarySoft;
+  static const Color textPrimary = CourseColors.textPrimary;
+  static const Color textSecondary = CourseColors.textMuted;
+  static const Color sliderInactive = CourseColors.border;
 
-  // Карточканын кадимки (тандалбаган) фону
-  static const Color cardBackground = Color(0xff0b0120);
-
-  // Тандалган (активдүү) жыныс карточкасынын фону жана жээги
-  static const Color activeCardBackground = Color(0xff1d1238);
-  static const Color activeCardBorder = Color(0xffff0f65);
-
-  // Негизги акцент түсү (баскычтар жана слайдер үчүн)
-  static const Color accentPink = Color(0xffff0f65);
-
-  // +/- тегерек баскычтарынын фону
-  static const Color counterButton = Color(0xff5c5b5b);
-
-  // Текст түстөрү
-  static const Color textPrimary = Colors.white;
-  static const Color textSecondary = Color(0xffb5b3bd);
-
-  // Слайдердин активдүү эмес сызыгы
-  static const Color sliderInactive = Color(0xff8d8e98);
-
-  // Жыйынтык категорияларынын түстөрү
-  static const Color resultUnderweight = Color(0xff38bdf8);
-  static const Color resultNormal = Color(0xff08e82c);
-  static const Color resultOverweight = Color(0xfff59e0b);
-  static const Color resultObese = Color(0xffef4444);
+  static const Color resultUnderweight = CourseColors.info;
+  static const Color resultNormal = CourseColors.success;
+  static const Color resultOverweight = CourseColors.warning;
+  static const Color resultObese = CourseColors.error;
 }

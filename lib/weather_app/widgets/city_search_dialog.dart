@@ -1,6 +1,6 @@
+import 'package:flutter_course/core/theme/course_colors.dart';
+import 'package:flutter_course/core/theme/course_theme.dart';
 import 'package:material_ui/material_ui.dart';
-
-import '../constants/app_colors.dart';
 
 class CitySearchDialog extends StatefulWidget {
   final Function(String cityName) onCitySelected;
@@ -41,9 +41,6 @@ class _CitySearchDialogState extends State<CitySearchDialog> {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
-      backgroundColor: const Color(0xfff0fdf4),
-      surfaceTintColor: Colors.transparent,
       child: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
@@ -54,54 +51,33 @@ class _CitySearchDialogState extends State<CitySearchDialog> {
               children: [
                 Icon(
                   Icons.location_city_rounded,
-                  color: Color(0xff0284c7),
-                  size: 26,
+                  color: CourseColors.primary,
+                  size: 24,
                 ),
                 SizedBox(width: 10),
                 Text(
                   'Шаарды тандоо',
                   style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.textDark,
+                    fontSize: 19,
+                    fontWeight: FontWeight.w700,
+                    color: CourseColors.textPrimary,
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 16),
-
-            // шаардын атын жазуучу жер
             TextField(
               controller: _cityController,
               autofocus: true,
-              style: const TextStyle(fontSize: 16, color: AppColors.textDark),
-              decoration: InputDecoration(
-                hintText: "Өзүңүз издеген шаарды жазыңыз!",
-                hintStyle: TextStyle(
-                  color: AppColors.textDark.withValues(alpha: 0.5),
-                ),
-                prefixIcon: const Icon(Icons.search, color: Color(0xff0284c7)),
-                filled: true,
-                fillColor: Colors.white,
-                contentPadding: const EdgeInsets.symmetric(vertical: 12),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16),
-                  borderSide: BorderSide(
-                    color: Colors.grey.withValues(alpha: 0.3),
-                  ),
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16),
-                  borderSide: BorderSide(
-                    color: Colors.grey.withValues(alpha: 0.3),
-                  ),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16),
-                  borderSide: const BorderSide(
-                    color: Color(0xff0284c7),
-                    width: 1.8,
-                  ),
+              style: const TextStyle(
+                fontSize: 15,
+                color: CourseColors.textPrimary,
+              ),
+              decoration: const InputDecoration(
+                hintText: 'Өзүңүз издеген шаарды жазыңыз',
+                prefixIcon: Icon(
+                  Icons.search_rounded,
+                  color: CourseColors.primary,
                 ),
               ),
               onSubmitted: (_) => _submit(),
@@ -110,20 +86,18 @@ class _CitySearchDialogState extends State<CitySearchDialog> {
             const Text(
               'Тез тандоо',
               style: TextStyle(
-                fontSize: 14,
+                fontSize: 13,
                 fontWeight: FontWeight.w600,
-                color: Colors.black54,
+                color: CourseColors.textMuted,
               ),
             ),
             const SizedBox(height: 8),
-
-            // Бул виджет, экранга батпай калган нерсени, автоматтык түрдө, кийинки сапка өткөрүп коет.
             Wrap(
               spacing: 6,
               runSpacing: 6,
               children: _popularCities.map((city) {
                 return InkWell(
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(CourseRadius.pill),
                   onTap: () {
                     widget.onCitySelected(city);
                     Navigator.pop(context);
@@ -134,28 +108,23 @@ class _CitySearchDialogState extends State<CitySearchDialog> {
                       vertical: 6,
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(
-                        color: const Color(0xff0284c7).withValues(alpha: 0.3),
-                      ),
+                      color: CourseColors.primarySoft,
+                      borderRadius: BorderRadius.circular(CourseRadius.pill),
+                      border: Border.all(color: CourseColors.primaryBorder),
                     ),
                     child: Text(
                       city,
                       style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xff0369a1),
+                        color: CourseColors.primaryDark,
                       ),
                     ),
                   ),
                 );
               }).toList(),
             ),
-
-            const SizedBox(height: 18),
-
-            // Баскычтар
+            const SizedBox(height: 20),
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
@@ -165,13 +134,6 @@ class _CitySearchDialogState extends State<CitySearchDialog> {
                 ),
                 const SizedBox(width: 8),
                 ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xff0284c7),
-                    foregroundColor: Colors.white,
-                    shape: BeveledRectangleBorder(
-                      borderRadius: BorderRadiusGeometry.circular(12),
-                    ),
-                  ),
                   onPressed: _submit,
                   child: const Text('Көрсөтүү'),
                 ),

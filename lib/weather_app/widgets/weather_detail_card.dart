@@ -1,81 +1,65 @@
-// Аба ырайынын деталдуу маалыматтарынын карточкасын жасайбыз.
-// Эмне үчүн өзүнчө виджет кылып жатабыз. Себеби бул жерде 3 карточка окшош эле, бир аз гана маалыматтары башкача, окшош карточкаларды кайталап жаза бербеш үчүн, виджет жасап алабыз.
-// DRY принцибине ылайык, кайталап код жазбаш үчүн, виджет жасалат.
-
+import 'package:flutter_course/core/theme/course_colors.dart';
+import 'package:flutter_course/core/theme/course_theme.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_course/weather_app/constants/app_colors.dart';
 
 class WeatherDetailCard extends StatelessWidget {
-  final IconData? icon; // Резервдик иконка (эгер сүрөт берилбесе)
-  final Color? iconColor; // Иконканын өңү
-  final String? assetPath; // Ассетстеги даяр иконканын дареги (мисалы: umbrella.png)
-  // final Color iconBgColor; // Иконканын аркасынын өңү.
-  final String title; // Аталышы
-  final String value; // Мааниси ("3см")
+  final IconData? icon;
+  final Color? iconColor;
+  final String? assetPath;
+  final String title;
+  final String value;
 
   const WeatherDetailCard({
     super.key,
     this.icon,
     this.iconColor,
     this.assetPath,
-    // required this.iconBgColor,
     required this.title,
     required this.value,
   });
 
   @override
   Widget build(BuildContext context) {
-    // margin - сырткы боштук, же аралык. padding - бул ички боштук же аралык.
     return Container(
-      // margin - карточкалардын ортосундагы сырткы аралык
       margin: const EdgeInsets.symmetric(vertical: 5),
-      // padding - карточкалардын ичиндеги маалыматтардын боштук аралыгы.
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-
-      decoration:
-          // бул карточканын стили (фону, четин тегеректөө, жээгиндеги сызыктары)
-          BoxDecoration(
-            color: AppColors.cardBackground,
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: AppColors.cardBorder, width: 1.2),
-          ),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      decoration: CourseDecorations.card(),
       child: Row(
         children: [
-          // Биринчи контейнер - ак фондогу ассет иконка (же резервдик Icon)
           Container(
-            width: 45,
-            height: 45,
-            decoration: const BoxDecoration(
-              color: Color(0xffffffff),
-              shape: BoxShape.circle,
+            width: 42,
+            height: 42,
+            decoration: BoxDecoration(
+              color: CourseColors.primarySoft,
+              borderRadius: BorderRadius.circular(12),
             ),
             child: assetPath != null
                 ? Padding(
-                    padding: const EdgeInsets.all(9),
+                    padding: const EdgeInsets.all(8),
                     child: Image.asset(assetPath!, fit: BoxFit.contain),
                   )
-                : Icon(icon, color: iconColor, size: 24),
+                : Icon(
+                    icon,
+                    color: iconColor ?? CourseColors.primary,
+                    size: 22,
+                  ),
           ),
-          const SizedBox(width: 16),
-          // Карточканын аталышын. (Rainfall, Wind)
+          const SizedBox(width: 14),
           Text(
             title,
             style: const TextStyle(
-              fontSize: 16,
+              fontSize: 15,
               fontWeight: FontWeight.w600,
-              color: AppColors.textDark,
+              color: CourseColors.textPrimary,
             ),
           ),
-          // Spacer() - бул виджет калган бардык боштукту ээлеп, кийинки нерсени эң аягына түртүп салат.
           const Spacer(),
-
-          // Карточкадагы аба ырайынын деталынын маанисин жасайбыз.
           Text(
             value,
             style: const TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-              color: AppColors.textDark,
+              fontSize: 15,
+              fontWeight: FontWeight.w700,
+              color: CourseColors.primaryDark,
             ),
           ),
         ],

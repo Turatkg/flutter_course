@@ -1,3 +1,5 @@
+import 'package:flutter_course/core/theme/course_colors.dart';
+import 'package:flutter_course/core/theme/course_theme.dart';
 import 'package:flutter_course/counter_app/second_page.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -15,30 +17,20 @@ class _CounterScreenState extends State<CounterScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // Scaffold - экрандын негизги каркасы (базалык түзүлүшү)
     return Scaffold(
-      // AppBar - мобилдик колдонмонун үстүндөгү шапкасын (header) жасай турган жер
       appBar: AppBar(
-        title: const Text(
-          "Тапшырма 1",
-          style: TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
-        ),
-        centerTitle: true, // Шапкадагы жазууну ортого жайгаштыруу
+        title: const Text('Тапшырма 1'),
+        centerTitle: true,
       ),
-      // body - экрандын негизги ички бөлүгү
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(20.0),
-          // Column - ичиндеги виджеттерди өйдөдөн ылдыйга (вертикалдуу) тизет
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
-              // GestureDetector - каалаган элементти баскычка айлантуучу виджет.
-              // Бул жерде "Сан: 0" контейнери басыла турган баскыч кылып өзгөртүлдү.
+              // "Сан: 0" контейнери басылганда кийинки экинчи бетке (SecondPage) өтөт
               GestureDetector(
                 onTap: () {
-                  // Басылганда кийинки экинчи бетке (SecondPage) өтүү
-                  // жана учурдагы count (сан) маанисин кошо берип жиберүү
                   Navigator.push(
                     context,
                     MaterialPageRoute(
@@ -46,60 +38,50 @@ class _CounterScreenState extends State<CounterScreen> {
                     ),
                   );
                 },
-                // Сан жазылган блок (контейнер)
                 child: Container(
                   width: double.infinity,
                   padding: const EdgeInsets.symmetric(vertical: 20.0),
-                  // Блоктун жасалгасы: өңү жана бурчтарынын тегеректиги
-                  decoration: BoxDecoration(
-                    color: Colors.grey,
-                    borderRadius: BorderRadius.circular(16.0),
-                  ),
-                  // Эсептегичтин санын көрсөтүүчү текст ($count аркылуу сан келет)
+                  decoration: CourseDecorations.card(elevated: true),
                   child: Text(
-                    "Сан: $count",
+                    'Сан: $count',
                     textAlign: TextAlign.center,
                     style: const TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
+                      color: CourseColors.textPrimary,
                     ),
                   ),
                 ),
               ),
-              const SizedBox(
-                height: 20,
-              ), // Контейнер менен баскычтардын ортосундагы боштук (аралык)
-              // Row - баскычтарды туурасынан (горизонталдуу) бир катарга тизет
+              const SizedBox(height: 20),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: <Widget>[
-                  // 1) Санды 1ге азайтуучу минус баскычы (-) ушул жерден жасалды
+                  // 1) Санды 1ге азайтуучу минус баскычы (-)
                   SizedBox(
-                    width: 70,
+                    width: 76,
                     height: 50,
                     child: ElevatedButton(
                       onPressed: () {
-                        // setState - сан өзгөргөнүн экранга билдирип, экрандагы маалыматты жаңылайт (кайра тартат)
                         setState(() {
-                          count--; // Санды 1ге азайтуу
+                          count--;
                         });
                       },
-                      child: const Text("-", style: TextStyle(fontSize: 24)),
+                      child: const Text('-', style: TextStyle(fontSize: 24)),
                     ),
                   ),
-                  const SizedBox(width: 30), // Эки баскычтын ортосундагы боштук
-                  // 2) Санды 1ге көбөйтүүчү плюс баскычы (+) ушул жерден жасалды
+                  const SizedBox(width: 30),
+                  // 2) Санды 1ге көбөйтүүчү плюс баскычы (+)
                   SizedBox(
-                    width: 70,
+                    width: 76,
                     height: 50,
                     child: ElevatedButton(
                       onPressed: () {
-                        // setState - сан өзгөргөнүн экранга билдирип, экрандагы маалыматты жаңылайт (кайра тартат)
                         setState(() {
-                          count++; // Санды 1ге көбөйтүү
+                          count++;
                         });
                       },
-                      child: const Text("+", style: TextStyle(fontSize: 24)),
+                      child: const Text('+', style: TextStyle(fontSize: 24)),
                     ),
                   ),
                 ],

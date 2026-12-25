@@ -1,9 +1,6 @@
-// 1-бет: BMI Calculator негизги экраны (маалымат киргизүү).
-
 import 'package:material_ui/material_ui.dart';
 
 import 'bmi_result_screen.dart';
-import 'constants/bmi_colors.dart';
 import 'models/bmi_calculator.dart';
 import 'widgets/bottom_button.dart';
 import 'widgets/counter_card.dart';
@@ -36,27 +33,11 @@ class _BmiScreenState extends State<BmiScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: BmiColors.background,
-      appBar: AppBar(
-        backgroundColor: BmiColors.background,
-        foregroundColor: BmiColors.textPrimary,
-        surfaceTintColor: Colors.transparent,
-        centerTitle: true,
-        elevation: 0,
-        title: const Text(
-          'BMI CALCULATOR',
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.w600,
-            letterSpacing: 1,
-          ),
-        ),
-      ),
+      appBar: AppBar(title: const Text('BMI Calculator')),
       body: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
         child: Column(
           children: [
-            // 1-катар: Жынысын тандоо (MALE / FEMALE)
             Expanded(
               child: Row(
                 children: [
@@ -68,7 +49,7 @@ class _BmiScreenState extends State<BmiScreen> {
                       onTap: () => setState(() => selectedGender = Gender.male),
                     ),
                   ),
-                  const SizedBox(width: 16),
+                  const SizedBox(width: 12),
                   Expanded(
                     child: GenderCard(
                       icon: Icons.female,
@@ -81,9 +62,7 @@ class _BmiScreenState extends State<BmiScreen> {
                 ],
               ),
             ),
-            const SizedBox(height: 16),
-
-            // 2-катар: Бойдун узундугу (Slider)
+            const SizedBox(height: 12),
             Expanded(
               child: HeightCard(
                 height: height,
@@ -92,9 +71,7 @@ class _BmiScreenState extends State<BmiScreen> {
                 },
               ),
             ),
-            const SizedBox(height: 16),
-
-            // 3-катар: Салмак (WEIGHT) жана Жаш (AGE) эсептегичтери
+            const SizedBox(height: 12),
             Expanded(
               child: Row(
                 children: [
@@ -114,7 +91,7 @@ class _BmiScreenState extends State<BmiScreen> {
                       },
                     ),
                   ),
-                  const SizedBox(width: 16),
+                  const SizedBox(width: 12),
                   Expanded(
                     child: CounterCard(
                       label: 'AGE',
@@ -138,7 +115,7 @@ class _BmiScreenState extends State<BmiScreen> {
         ),
       ),
       bottomNavigationBar: BottomButton(
-        title: 'CALCULATE',
+        title: 'ЭСЕПТӨӨ',
         onTap: _calculateAndNavigate,
       ),
     );

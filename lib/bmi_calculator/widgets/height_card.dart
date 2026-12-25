@@ -1,5 +1,5 @@
-// Бойдун узундугун тандоо (Slider) карточкасы.
-
+import 'package:flutter_course/core/theme/course_colors.dart';
+import 'package:flutter_course/core/theme/course_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../constants/bmi_colors.dart';
@@ -13,24 +13,21 @@ class HeightCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-      decoration: BoxDecoration(
-        color: BmiColors.cardBackground,
-        borderRadius: BorderRadius.circular(12),
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      decoration: CourseDecorations.card(),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const Text(
             'HEIGHT',
             style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w500,
+              fontSize: 14,
+              fontWeight: FontWeight.w700,
               letterSpacing: 1,
               color: BmiColors.textSecondary,
             ),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 4),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.baseline,
@@ -39,7 +36,7 @@ class HeightCard extends StatelessWidget {
               Text(
                 '$height',
                 style: const TextStyle(
-                  fontSize: 44,
+                  fontSize: 42,
                   fontWeight: FontWeight.w800,
                   color: BmiColors.textPrimary,
                 ),
@@ -48,8 +45,8 @@ class HeightCard extends StatelessWidget {
               const Text(
                 'cm',
                 style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w500,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
                   color: BmiColors.textSecondary,
                 ),
               ),
@@ -57,13 +54,13 @@ class HeightCard extends StatelessWidget {
           ),
           SliderTheme(
             data: SliderTheme.of(context).copyWith(
-              activeTrackColor: BmiColors.textPrimary,
+              activeTrackColor: CourseColors.primary,
               inactiveTrackColor: BmiColors.sliderInactive,
-              thumbColor: BmiColors.accentPink,
-              overlayColor: BmiColors.accentPink.withValues(alpha: 0.2),
-              thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 12),
-              overlayShape: const RoundSliderOverlayShape(overlayRadius: 22),
-              trackHeight: 2.5,
+              thumbColor: CourseColors.primary,
+              overlayColor: CourseColors.primary.withValues(alpha: 0.16),
+              thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 11),
+              overlayShape: const RoundSliderOverlayShape(overlayRadius: 20),
+              trackHeight: 3,
             ),
             child: Slider(
               value: height.toDouble(),

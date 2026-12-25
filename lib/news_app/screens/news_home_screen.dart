@@ -1,3 +1,5 @@
+import 'package:flutter_course/core/theme/course_colors.dart';
+import 'package:flutter_course/core/theme/course_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../constants/news_colors.dart';
@@ -181,45 +183,37 @@ class _NewsHomeScreenState extends State<NewsHomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: NewsColors.background,
       appBar: AppBar(
-        backgroundColor: NewsColors.primary,
-        foregroundColor: Colors.white,
-        elevation: 0,
         centerTitle: false,
-        title: const Text(
-          'News Aggregator',
-          style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
-        ),
+        title: const Text('News Aggregator'),
         actions: [
-          // Кол менен жаңылоо баскычы
           IconButton(
             tooltip: 'Жаңылыктарды жаңылоо',
-            icon: const Icon(Icons.refresh_rounded, color: Colors.white),
+            icon: const Icon(Icons.refresh_rounded),
             onPressed: _isLoading ? null : _loadAllNews,
           ),
-          // Кыргызча / Оригинал тилди которуу баскычы
           TextButton(
             onPressed: () => setState(() => _inKyrgyz = !_inKyrgyz),
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.2),
-                borderRadius: BorderRadius.circular(12),
+                color: CourseColors.primarySoft,
+                borderRadius: BorderRadius.circular(CourseRadius.pill),
+                border: Border.all(color: CourseColors.primaryBorder),
               ),
               child: Text(
                 _inKyrgyz ? 'KY' : 'EN',
                 style: const TextStyle(
-                  color: Colors.white,
+                  color: CourseColors.primaryDark,
                   fontWeight: FontWeight.bold,
-                  fontSize: 13,
+                  fontSize: 12,
                 ),
               ),
             ),
           ),
           PopupMenuButton<String>(
-            icon: const Icon(Icons.more_vert, color: Colors.white),
-            color: Colors.white,
+            icon: const Icon(Icons.more_vert),
+            color: CourseColors.surface,
             onSelected: (value) {
               if (value == 'refresh') {
                 _loadAllNews();
@@ -248,11 +242,8 @@ class _NewsHomeScreenState extends State<NewsHomeScreen> {
       ),
       body: _buildBody(),
       floatingActionButton: FloatingActionButton(
-        backgroundColor: NewsColors.primary,
-        foregroundColor: Colors.white,
-        shape: const CircleBorder(),
         onPressed: _openSearchDialog,
-        child: const Icon(Icons.search_rounded, size: 28),
+        child: const Icon(Icons.search_rounded, size: 26),
       ),
     );
   }
@@ -369,11 +360,7 @@ class _NewsHomeScreenState extends State<NewsHomeScreen> {
       child: ListView(
         padding: const EdgeInsets.only(bottom: 92),
         children: [
-          if (_lastUpdatedAt != null)
-            Container(
-              color: const Color(0xFFFFF7ED),
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            ),
+          if (_lastUpdatedAt != null) const SizedBox(height: 8),
           _buildSectionHeader(
             icon: Icons.memory_rounded,
             title: 'Жаңы технологиялар',

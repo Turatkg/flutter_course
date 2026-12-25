@@ -1,8 +1,6 @@
-// Төмөнкү чоң кызгылт баскыч (CALCULATE / Кайра эсепте).
-
+import 'package:flutter_course/core/theme/course_colors.dart';
+import 'package:flutter_course/core/theme/course_theme.dart';
 import 'package:material_ui/material_ui.dart';
-
-import '../constants/bmi_colors.dart';
 
 class BottomButton extends StatelessWidget {
   final String title;
@@ -12,23 +10,31 @@ class BottomButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: BmiColors.accentPink,
-      child: InkWell(
-        onTap: onTap,
-        child: SafeArea(
-          top: false,
+    return Container(
+      decoration: const BoxDecoration(
+        color: CourseColors.surface,
+        border: Border(top: BorderSide(color: CourseColors.border)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
           child: SizedBox(
             width: double.infinity,
-            height: 64,
-            child: Center(
+            height: 54,
+            child: ElevatedButton(
+              onPressed: onTap,
+              style: ElevatedButton.styleFrom(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(CourseRadius.md),
+                ),
+              ),
               child: Text(
                 title,
                 style: const TextStyle(
-                  fontSize: 22,
+                  fontSize: 17,
                   fontWeight: FontWeight.w700,
-                  letterSpacing: 1,
-                  color: BmiColors.textPrimary,
+                  letterSpacing: 0.8,
                 ),
               ),
             ),

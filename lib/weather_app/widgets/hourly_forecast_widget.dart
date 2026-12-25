@@ -1,7 +1,7 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter_course/core/theme/course_colors.dart';
+import 'package:flutter_course/core/theme/course_theme.dart';
 import 'package:flutter_course/weather_app/models/weather_model.dart';
-
-import '../constants/app_colors.dart';
+import 'package:material_ui/material_ui.dart';
 
 class HourlyForecastWidget extends StatelessWidget {
   final List<HourlyForecast> hourlyList;
@@ -13,7 +13,6 @@ class HourlyForecastWidget extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Үстүнкү бөлүм: Today, Tomorrow жана Next 7 Days >
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 2),
           child: Row(
@@ -22,35 +21,35 @@ class HourlyForecastWidget extends StatelessWidget {
                 'Today',
                 style: TextStyle(
                   fontSize: 15,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.textDark,
+                  fontWeight: FontWeight.w700,
+                  color: CourseColors.textPrimary,
                 ),
               ),
               const SizedBox(width: 22),
-              Text(
+              const Text(
                 'Tomorrow',
                 style: TextStyle(
                   fontSize: 15,
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.textDark.withValues(alpha: 0.7),
+                  fontWeight: FontWeight.w500,
+                  color: CourseColors.textMuted,
                 ),
               ),
               const Spacer(),
-              Row(
+              const Row(
                 children: [
                   Text(
                     'Next 7 Days',
                     style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w400,
-                      color: AppColors.textDark.withValues(alpha: 0.75),
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: CourseColors.primary,
                     ),
                   ),
-                  const SizedBox(width: 8),
+                  SizedBox(width: 6),
                   Icon(
                     Icons.arrow_forward_ios_rounded,
                     size: 12,
-                    color: AppColors.textDark.withValues(alpha: 0.6),
+                    color: CourseColors.primary,
                   ),
                 ],
               ),
@@ -58,75 +57,57 @@ class HourlyForecastWidget extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 10),
-
-        // Скриншоттогудай бүтүндөй туурасынан кеткен ичке сызык жана "Today" астындагы активдүү индикатор
         Stack(
           alignment: Alignment.centerLeft,
           children: [
-            // Туурасынан кеткен ичке бөлүүчү сызык
             Container(
               width: double.infinity,
               height: 1,
-              color: AppColors.textDark.withValues(alpha: 0.25),
+              color: CourseColors.border,
             ),
-            // "Today" сөзүнүн астындагы коюу тегеректелген сызыкча (индикатор)
             Padding(
-              padding: const EdgeInsets.only(left: 14),
+              padding: const EdgeInsets.only(left: 12),
               child: Container(
-                width: 18,
-                height: 4.5,
+                width: 22,
+                height: 4,
                 decoration: BoxDecoration(
-                  color: AppColors.textDark,
-                  borderRadius: BorderRadius.circular(3),
+                  color: CourseColors.primary,
+                  borderRadius: BorderRadius.circular(CourseRadius.pill),
                 ),
               ),
             ),
           ],
         ),
-        const SizedBox(height: 16),
-
-        // Горизонталдуу скролл бөлүгү — сааттык карточкалар тизмеси
+        const SizedBox(height: 14),
         SingleChildScrollView(
-          // Өйдө-ылдый эмес, оңго жана солго скролл кылуу үчүн
           scrollDirection: Axis.horizontal,
-          // Карточкалар экрандын четинен ашып, эркин жылган көрүнүш бериши үчүн
           clipBehavior: Clip.none,
-          // Скролл кылганда жумшак жылуусу үчүн
           physics: const BouncingScrollPhysics(),
           child: Row(
-            // hourlyList ичиндеги ар бир элементти карточкага айландырып чыгарабыз
-            children: hourlyList.map((item) {
-              return _buildHourlyCard(item);
-            }).toList(),
+            children: hourlyList.map(_buildHourlyCard).toList(),
           ),
         ),
       ],
     );
   }
 
-  // Ар бир сааттык аба ырайы үчүн скриншоттогудай сүйрү (pill) карточка
   Widget _buildHourlyCard(HourlyForecast item) {
     return Container(
-      width: 62,
-      margin: const EdgeInsets.only(right: 12),
+      width: 66,
+      margin: const EdgeInsets.only(right: 10),
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 14),
       decoration: BoxDecoration(
-        color: item.isCurrent
-            ? Colors.white.withValues(alpha: 0.92)
-            : Colors.white.withValues(alpha: 0.30),
-        borderRadius: BorderRadius.circular(32),
+        color: item.isCurrent ? CourseColors.primary : CourseColors.surface,
+        borderRadius: BorderRadius.circular(CourseRadius.xl),
         border: Border.all(
-          color: item.isCurrent
-              ? Colors.white
-              : Colors.white.withValues(alpha: 0.35),
-          width: item.isCurrent ? 1.2 : 1.0,
+          color: item.isCurrent ? CourseColors.primary : CourseColors.border,
         ),
         boxShadow: item.isCurrent
             ? [
                 BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.08),
-                  blurRadius: 12,
-                  offset: const Offset(0, 6),
+                  color: CourseColors.primary.withValues(alpha: 0.22),
+                  blurRadius: 10,
+                  offset: const Offset(0, 4),
                 ),
               ]
             : null,
@@ -134,31 +115,23 @@ class HourlyForecastWidget extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          // Убакыт (мисалы: "now", "13:00", "14:00")
           Text(
             item.time,
             style: TextStyle(
-              fontSize: 13,
-              fontWeight: item.isCurrent ? FontWeight.w600 : FontWeight.w400,
-              color: item.isCurrent
-                  ? AppColors.textDark
-                  : AppColors.textDark.withValues(alpha: 0.55),
+              fontSize: 12,
+              fontWeight: item.isCurrent ? FontWeight.w700 : FontWeight.w500,
+              color: item.isCurrent ? Colors.white : CourseColors.textMuted,
             ),
           ),
           const SizedBox(height: 8),
-
-          // Ассетстеги аба ырайынын иконкасы
           _getWeatherIcon(item.weatherType),
-
           const SizedBox(height: 8),
-
-          // Сааттык температура
           Text(
             '${item.temperature}°',
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 14,
-              fontWeight: FontWeight.bold,
-              color: AppColors.textDark,
+              fontWeight: FontWeight.w700,
+              color: item.isCurrent ? Colors.white : CourseColors.textPrimary,
             ),
           ),
         ],
@@ -166,7 +139,6 @@ class HourlyForecastWidget extends StatelessWidget {
     );
   }
 
-  // Аба ырайынын түрүнө жараша assets/weather_app/ папкасындагы иконканы тандап берет
   Widget _getWeatherIcon(String type) {
     String assetPath;
 
@@ -187,12 +159,9 @@ class HourlyForecastWidget extends StatelessWidget {
     }
 
     return SizedBox(
-      width: 34,
-      height: 34,
-      child: Image.asset(
-        assetPath,
-        fit: BoxFit.contain,
-      ),
+      width: 32,
+      height: 32,
+      child: Image.asset(assetPath, fit: BoxFit.contain),
     );
   }
 }

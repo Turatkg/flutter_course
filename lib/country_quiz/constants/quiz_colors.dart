@@ -1,26 +1,23 @@
+import 'package:flutter_course/core/theme/course_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Country Quiz (Capitals of the World) колдонмосунун түстөрү.
 class CountryQuizColors {
-  static const Color background = Color(0xFFF5F5F5);
-  static const Color surface = Colors.white;
-  static const Color textDark = Color(0xFF111827);
-  static const Color textMuted = Color(0xFF6B7280);
+  static const Color background = CourseColors.background;
+  static const Color surface = CourseColors.surface;
+  static const Color textDark = CourseColors.textPrimary;
+  static const Color textMuted = CourseColors.textMuted;
 
-  // Сүрөттөгүдөй жашыл прогресс тилкеси жана кызыл жүрөкчөлөр
-  static const Color progressGreen = Color(0xFF2EAD2E);
-  static const Color progressTrack = Color(0xFF9E9E9E);
-  static const Color heartRed = Color(0xFFD32F2F);
-  static const Color heartEmpty = Color(0xFFD1D5DB);
+  static const Color progressGreen = CourseColors.primary;
+  static const Color progressTrack = CourseColors.surfaceVariant;
+  static const Color heartRed = CourseColors.error;
+  static const Color heartEmpty = CourseColors.border;
 
-  // Сүрөттөгүдөй жооп баскычтарынын түстөрү
-  static const Color optionDefault = Color(0xFFBDBDBD);
-  static const Color optionCorrect = Color(0xFF2E9E47);
-  static const Color optionWrong = Color(0xFFD93838);
+  static const Color optionDefault = CourseColors.surface;
+  static const Color optionCorrect = CourseColors.success;
+  static const Color optionWrong = CourseColors.error;
 
-  // Жардам (лампочка) жана континент карточкасы
-  static const Color hintAmber = Color(0xFFF59E0B);
-  static const Color hintPlusGreen = Color(0xFF2EAD2E);
-  static const Color cardHeader = Color(0xFFF3F4F6);
-  static const Color settingsBlue = Color(0xFF4F6BED);
+  static const Color hintAmber = CourseColors.warning;
+  static const Color hintPlusGreen = CourseColors.primary;
+  static const Color cardHeader = CourseColors.surfaceVariant;
+  static const Color settingsBlue = CourseColors.primary;
 }

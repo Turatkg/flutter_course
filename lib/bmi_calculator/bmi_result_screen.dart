@@ -1,8 +1,7 @@
-// 2-бет: Ден соолук индексинин (BMI) жыйынтык экраны.
-
+import 'package:flutter_course/core/theme/course_colors.dart';
+import 'package:flutter_course/core/theme/course_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'constants/bmi_colors.dart';
 import 'models/bmi_calculator.dart';
 import 'widgets/bottom_button.dart';
 
@@ -14,29 +13,18 @@ class BmiResultScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: BmiColors.background,
-      appBar: AppBar(
-        backgroundColor: BmiColors.background,
-        foregroundColor: BmiColors.textPrimary,
-        surfaceTintColor: Colors.transparent,
-        centerTitle: false,
-        elevation: 0,
-        title: const Text(
-          'Ден соолук индекси (BMI)',
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
-        ),
-      ),
+      appBar: AppBar(title: const Text('BMI Жыйынтык')),
       body: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 20),
+        padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const Text(
-              'Жыйынтык',
+              'Сиздин жыйынтык',
               style: TextStyle(
-                fontSize: 32,
+                fontSize: 24,
                 fontWeight: FontWeight.w700,
-                color: BmiColors.textPrimary,
+                color: CourseColors.textPrimary,
               ),
             ),
             const SizedBox(height: 16),
@@ -46,36 +34,43 @@ class BmiResultScreen extends StatelessWidget {
                   horizontal: 24,
                   vertical: 32,
                 ),
-                decoration: BoxDecoration(
-                  color: BmiColors.cardBackground,
-                  borderRadius: BorderRadius.circular(12),
-                ),
+                decoration: CourseDecorations.card(elevated: true),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    Text(
-                      result.status,
-                      style: TextStyle(
-                        fontSize: 26,
-                        fontWeight: FontWeight.w600,
-                        color: result.statusColor,
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 8,
+                      ),
+                      decoration: BoxDecoration(
+                        color: result.statusColor.withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(CourseRadius.pill),
+                      ),
+                      child: Text(
+                        result.status,
+                        style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w700,
+                          color: result.statusColor,
+                        ),
                       ),
                     ),
                     Text(
                       result.formattedBmi,
                       style: const TextStyle(
-                        fontSize: 80,
+                        fontSize: 76,
                         fontWeight: FontWeight.w800,
-                        color: BmiColors.textPrimary,
+                        color: CourseColors.textPrimary,
                       ),
                     ),
                     Text(
                       result.advice,
                       textAlign: TextAlign.center,
                       style: const TextStyle(
-                        fontSize: 18,
-                        height: 1.4,
-                        color: BmiColors.textPrimary,
+                        fontSize: 16,
+                        height: 1.5,
+                        color: CourseColors.textSecondary,
                       ),
                     ),
                   ],
@@ -86,7 +81,7 @@ class BmiResultScreen extends StatelessWidget {
         ),
       ),
       bottomNavigationBar: BottomButton(
-        title: 'Кайра эсепте',
+        title: 'КАЙРА ЭСЕПТӨӨ',
         onTap: () => Navigator.pop(context),
       ),
     );

@@ -1,3 +1,5 @@
+import 'package:flutter_course/core/theme/course_colors.dart';
+import 'package:flutter_course/core/theme/course_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../constants/chat_colors.dart';
@@ -156,11 +158,8 @@ class _UsersScreenState extends State<UsersScreen> {
     final myEmail = _authService.currentUser?.email ?? '';
 
     return Scaffold(
-      backgroundColor: ChatColors.chatBackground,
       appBar: AppBar(
-        backgroundColor: ChatColors.registerButton,
-        foregroundColor: Colors.white,
-        elevation: 1,
+        centerTitle: false,
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -171,16 +170,20 @@ class _UsersScreenState extends State<UsersScreen> {
                 SizedBox(width: 4),
                 Text(
                   'Flash Chat',
-                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 18),
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 18,
+                    color: CourseColors.textPrimary,
+                  ),
                 ),
               ],
             ),
             if (myEmail.isNotEmpty)
               Text(
                 myEmail,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 11,
-                  color: Colors.white.withValues(alpha: 0.8),
+                  color: CourseColors.textMuted,
                 ),
               ),
           ],
@@ -340,24 +343,28 @@ class _UsersScreenState extends State<UsersScreen> {
   /// Ар бир колдонуучунун карточкасы (аватар, аты, email, өтүү иконкасы).
   Widget _buildUserTile(UserProfileModel user) {
     return Material(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(16),
+      color: CourseColors.surface,
+      borderRadius: BorderRadius.circular(CourseRadius.lg),
       child: InkWell(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(CourseRadius.lg),
         onTap: () => _openChatWith(user),
-        child: Padding(
+        child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          decoration: BoxDecoration(
+            border: Border.all(color: CourseColors.border),
+            borderRadius: BorderRadius.circular(CourseRadius.lg),
+          ),
           child: Row(
             children: [
               CircleAvatar(
-                radius: 24,
-                backgroundColor: ChatColors.loginButton.withValues(alpha: 0.2),
+                radius: 22,
+                backgroundColor: CourseColors.primarySoft,
                 child: Text(
                   user.initials,
                   style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: ChatColors.registerButton,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: CourseColors.primary,
                   ),
                 ),
               ),

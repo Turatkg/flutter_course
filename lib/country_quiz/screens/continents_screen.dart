@@ -71,50 +71,19 @@ class ContinentsScreen extends StatelessWidget {
     const continents = CountryQuizData.continents;
 
     return Scaffold(
-      backgroundColor: CountryQuizColors.surface,
       appBar: AppBar(
-        backgroundColor: CountryQuizColors.surface,
-        surfaceTintColor: Colors.transparent,
-        elevation: 0,
         centerTitle: false,
-        iconTheme: const IconThemeData(color: CountryQuizColors.textDark),
-        title: const Text(
-          'Capitals of the World',
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.w700,
-            color: CountryQuizColors.textDark,
-          ),
-        ),
+        title: const Text('Capitals of the World'),
         actions: [
           IconButton(
             tooltip: 'Эрежелер',
             icon: const Icon(
-              Icons.settings_outlined,
+              Icons.help_outline_rounded,
               color: CountryQuizColors.settingsBlue,
-              size: 26,
-            ),
-            onPressed: () => _showRulesDialog(context),
-          ),
-          IconButton(
-            tooltip: 'Маалымат',
-            icon: const Icon(
-              Icons.more_vert_rounded,
-              color: CountryQuizColors.textDark,
             ),
             onPressed: () => _showRulesDialog(context),
           ),
         ],
-        bottom: const PreferredSize(
-          preferredSize: Size.fromHeight(1),
-          child: Divider(
-            height: 1,
-            thickness: 1,
-            indent: 16,
-            endIndent: 16,
-            color: CountryQuizColors.textDark,
-          ),
-        ),
       ),
       body: SafeArea(
         child: GridView.builder(

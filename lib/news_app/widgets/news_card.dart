@@ -1,3 +1,5 @@
+import 'package:flutter_course/core/theme/course_colors.dart';
+import 'package:flutter_course/core/theme/course_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../constants/news_colors.dart';
@@ -49,21 +51,28 @@ class NewsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
-        child: Column(
-          children: [
-            Row(
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 10, 16, 2),
+      child: Material(
+        color: CourseColors.surface,
+        borderRadius: BorderRadius.circular(CourseRadius.lg),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(CourseRadius.lg),
+          onTap: onTap,
+          child: Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              border: Border.all(color: CourseColors.border),
+              borderRadius: BorderRadius.circular(CourseRadius.lg),
+            ),
+            child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Сол жактагы жаңылык сүрөтү
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(6),
+                  borderRadius: BorderRadius.circular(CourseRadius.sm),
                   child: SizedBox(
-                    width: 116,
-                    height: 112,
+                    width: 108,
+                    height: 108,
                     child: article.imageUrl.isNotEmpty
                         ? Image.network(
                             article.imageUrl,
@@ -74,7 +83,6 @@ class NewsCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 12),
-                // Оң жактагы дата, аталыш, кыскача мазмун жана булак
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -144,13 +152,7 @@ class NewsCard extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 14),
-            const Divider(
-              height: 1,
-              thickness: 0.9,
-              color: NewsColors.divider,
-            ),
-          ],
+          ),
         ),
       ),
     );

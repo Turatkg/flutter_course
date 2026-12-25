@@ -1,3 +1,5 @@
+import 'package:flutter_course/core/theme/course_colors.dart';
+import 'package:flutter_course/core/theme/course_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../constants/quiz_colors.dart';
@@ -56,12 +58,17 @@ class AnswerOptionTile extends StatelessWidget {
       duration: const Duration(milliseconds: 220),
       decoration: BoxDecoration(
         color: _backgroundColor(),
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(CourseRadius.md),
+        border: Border.all(
+          color: state == AnswerTileState.idle
+              ? CourseColors.border
+              : Colors.transparent,
+        ),
       ),
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(CourseRadius.md),
           onTap: isDisabled ? null : onTap,
           child: Center(
             child: Padding(

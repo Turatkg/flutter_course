@@ -50,12 +50,7 @@ class _FlashChatWelcomeScreenState extends State<FlashChatWelcomeScreen> {
     final currentUser = _authService.currentUser;
 
     return Scaffold(
-      backgroundColor: ChatColors.background,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        iconTheme: const IconThemeData(color: ChatColors.textDark),
-      ),
+      appBar: AppBar(title: const Text('Flash Chat')),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 28),

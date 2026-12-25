@@ -1,3 +1,5 @@
+import 'package:flutter_course/core/theme/course_colors.dart';
+import 'package:flutter_course/core/theme/course_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../constants/news_colors.dart';
@@ -58,17 +60,12 @@ class _NewsDetailScreenState extends State<NewsDetailScreen> {
     final paragraphs = _fullContent?.paragraphs(inKyrgyz: _inKyrgyz);
 
     return Scaffold(
-      backgroundColor: NewsColors.background,
       appBar: AppBar(
-        backgroundColor: NewsColors.primary,
-        foregroundColor: Colors.white,
-        elevation: 0,
         centerTitle: false,
         title: Text(
           article.sourceName,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
         ),
         actions: [
           TextButton(
@@ -76,15 +73,16 @@ class _NewsDetailScreenState extends State<NewsDetailScreen> {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.2),
-                borderRadius: BorderRadius.circular(12),
+                color: CourseColors.primarySoft,
+                borderRadius: BorderRadius.circular(CourseRadius.pill),
+                border: Border.all(color: CourseColors.primaryBorder),
               ),
               child: Text(
                 _inKyrgyz ? 'KY' : 'EN',
                 style: const TextStyle(
-                  color: Colors.white,
+                  color: CourseColors.primaryDark,
                   fontWeight: FontWeight.bold,
-                  fontSize: 13,
+                  fontSize: 12,
                 ),
               ),
             ),

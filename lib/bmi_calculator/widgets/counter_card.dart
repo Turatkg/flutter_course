@@ -1,5 +1,5 @@
-// Салмак (WEIGHT) жана Жаш (AGE) үчүн +/- эсептегич карточкасы.
-
+import 'package:flutter_course/core/theme/course_colors.dart';
+import 'package:flutter_course/core/theme/course_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../constants/bmi_colors.dart';
@@ -21,19 +21,16 @@ class CounterCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
-      decoration: BoxDecoration(
-        color: BmiColors.cardBackground,
-        borderRadius: BorderRadius.circular(12),
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+      decoration: CourseDecorations.card(),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
             label,
             style: const TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w500,
+              fontSize: 14,
+              fontWeight: FontWeight.w700,
               letterSpacing: 1,
               color: BmiColors.textSecondary,
             ),
@@ -42,7 +39,7 @@ class CounterCard extends StatelessWidget {
           Text(
             '$value',
             style: const TextStyle(
-              fontSize: 44,
+              fontSize: 40,
               fontWeight: FontWeight.w800,
               color: BmiColors.textPrimary,
             ),
@@ -62,7 +59,6 @@ class CounterCard extends StatelessWidget {
   }
 }
 
-/// Карточканын ичиндеги тегерек "-" жана "+" баскычы
 class _RoundCounterButton extends StatelessWidget {
   final IconData icon;
   final VoidCallback onPressed;
@@ -72,15 +68,17 @@ class _RoundCounterButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: BmiColors.counterButton,
-      shape: const CircleBorder(),
+      color: CourseColors.primarySoft,
+      shape: const CircleBorder(
+        side: BorderSide(color: CourseColors.primaryBorder),
+      ),
       child: InkWell(
         customBorder: const CircleBorder(),
         onTap: onPressed,
         child: SizedBox(
-          width: 46,
-          height: 46,
-          child: Icon(icon, color: BmiColors.textPrimary, size: 26),
+          width: 44,
+          height: 44,
+          child: Icon(icon, color: CourseColors.primary, size: 24),
         ),
       ),
     );

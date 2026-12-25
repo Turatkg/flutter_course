@@ -1,3 +1,4 @@
+import 'package:flutter_course/core/theme/course_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../constants/chat_colors.dart';
@@ -88,22 +89,18 @@ class _ChatScreenState extends State<ChatScreen> {
     final currentUserId = _authService.currentUser?.id ?? '';
 
     return Scaffold(
-      backgroundColor: ChatColors.chatBackground,
       appBar: AppBar(
-        backgroundColor: ChatColors.registerButton,
-        foregroundColor: Colors.white,
-        elevation: 1,
         centerTitle: false,
         title: Row(
           children: [
             CircleAvatar(
               radius: 18,
-              backgroundColor: Colors.white.withValues(alpha: 0.22),
+              backgroundColor: CourseColors.primarySoft,
               child: Text(
                 widget.peer.initials,
                 style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
+                  color: CourseColors.primary,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ),
@@ -117,17 +114,18 @@ class _ChatScreenState extends State<ChatScreen> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                      fontWeight: FontWeight.w600,
+                      fontWeight: FontWeight.w700,
                       fontSize: 16,
+                      color: CourseColors.textPrimary,
                     ),
                   ),
                   Text(
                     widget.peer.email,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontSize: 11,
-                      color: Colors.white.withValues(alpha: 0.8),
+                      color: CourseColors.textMuted,
                     ),
                   ),
                 ],

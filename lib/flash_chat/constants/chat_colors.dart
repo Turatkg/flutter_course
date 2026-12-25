@@ -1,20 +1,20 @@
+import 'package:flutter_course/core/theme/course_colors.dart';
+import 'package:flutter_course/core/theme/course_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ChatColors {
-  static const Color background = Colors.white;
-  static const Color chatBackground = Color(0xFFF1F5F9);
+  static const Color background = CourseColors.background;
+  static const Color chatBackground = CourseColors.background;
 
-  // Сүрөттөгү Login жана Register баскычтарынын түстөрү
-  static const Color loginButton = Color(0xFF5BB2F0);
-  static const Color registerButton = Color(0xFF2875C6);
-  static const Color flashBolt = Color(0xFFFFA726);
+  static const Color loginButton = CourseColors.primaryLight;
+  static const Color registerButton = CourseColors.primary;
+  static const Color flashBolt = CourseColors.warning;
 
-  // Чаттагы билдирүүлөрдүн түстөрү
-  static const Color myBubble = Color(0xFF2875C6);
-  static const Color otherBubble = Colors.white;
-  static const Color textDark = Color(0xFF0F172A);
-  static const Color textMuted = Color(0xFF64748B);
-  static const Color inputBorder = Color(0xFF5BB2F0);
+  static const Color myBubble = CourseColors.primary;
+  static const Color otherBubble = CourseColors.surface;
+  static const Color textDark = CourseColors.textPrimary;
+  static const Color textMuted = CourseColors.textMuted;
+  static const Color inputBorder = CourseColors.border;
 }
 
 InputDecoration chatTextFieldDecoration({
@@ -28,19 +28,19 @@ InputDecoration chatTextFieldDecoration({
     prefixIcon: Icon(prefixIcon, color: ChatColors.registerButton),
     suffixIcon: suffixIcon,
     filled: true,
-    fillColor: Colors.white,
-    contentPadding: const EdgeInsets.symmetric(vertical: 14, horizontal: 20),
+    fillColor: CourseColors.surface,
+    contentPadding: const EdgeInsets.symmetric(vertical: 14, horizontal: 18),
     border: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(30),
-      borderSide: const BorderSide(color: ChatColors.inputBorder, width: 1.2),
+      borderRadius: BorderRadius.circular(CourseRadius.md),
+      borderSide: const BorderSide(color: CourseColors.border),
     ),
     enabledBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(30),
-      borderSide: const BorderSide(color: ChatColors.inputBorder, width: 1.2),
+      borderRadius: BorderRadius.circular(CourseRadius.md),
+      borderSide: const BorderSide(color: CourseColors.border),
     ),
     focusedBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(30),
-      borderSide: const BorderSide(color: ChatColors.registerButton, width: 2),
+      borderRadius: BorderRadius.circular(CourseRadius.md),
+      borderSide: const BorderSide(color: CourseColors.primary, width: 1.8),
     ),
   );
 }

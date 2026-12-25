@@ -1,3 +1,5 @@
+import 'package:flutter_course/core/theme/course_colors.dart';
+import 'package:flutter_course/core/theme/course_theme.dart';
 import 'package:flutter_course/visit_card/contact_card_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -6,72 +8,86 @@ class VisitCardScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Scaffold - экрандын каркасы, бош экрандын түзүлүшү
     return Scaffold(
-      // экрандын негизги арткы фону
-      backgroundColor: const Color(0xff056c5c),
-
-      appBar: AppBar(
-        // Колдонмонун шапкесинин фону, бул ак түстө
-        backgroundColor: Colors.white,
-        elevation: 0, // AppBarдын көлөкөсүн алып салуу үчүн 0 колдонулат.
-        centerTitle: true, //AppBarдагы текстти ортого алабыз.
-        title: const Text(
-          'Тапшырма 4',
-          style: TextStyle(
-            fontSize: 24,
-            fontWeight: FontWeight.w600,
-            color: Colors.black,
+      appBar: AppBar(title: const Text('Visit Card')),
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 24,
+                    vertical: 32,
+                  ),
+                  decoration: CourseDecorations.heroCard(),
+                  child: Column(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(4),
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: Colors.white.withValues(alpha: 0.6),
+                            width: 2.5,
+                          ),
+                        ),
+                        child: const CircleAvatar(
+                          radius: 56,
+                          backgroundImage: AssetImage(
+                            'assets/visit_card/images/logo.png',
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      const Text(
+                        'Turat Alybaev',
+                        style: TextStyle(
+                          fontSize: 34,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                          fontFamily: 'Pacifico',
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        'FLUTTER DEVELOPER',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.white.withValues(alpha: 0.85),
+                          letterSpacing: 2,
+                        ),
+                      ),
+                      Container(
+                        margin: const EdgeInsets.only(top: 16),
+                        height: 1.2,
+                        width: 120,
+                        color: CourseColors.primaryBorder.withValues(
+                          alpha: 0.4,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 20),
+                const ContactCardWidget(
+                  icon: Icons.phone_outlined,
+                  label: 'Телефон',
+                  text: '0 227 123 456',
+                ),
+                const SizedBox(height: 12),
+                const ContactCardWidget(
+                  icon: Icons.mail_outlined,
+                  label: 'Электрондук почта',
+                  text: 'turat@appitc.com',
+                ),
+              ],
+            ),
           ),
-        ),
-      ),
-
-      // body - экрандын ички негизги бөлүгү
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const CircleAvatar(
-              radius: 70,
-              backgroundImage: AssetImage('assets/visit_card/images/logo.png'),
-            ),
-            const SizedBox(height: 16),
-            const Text(
-              "Turat Alybaev",
-              style: TextStyle(
-                fontSize: 40,
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
-                fontFamily: 'Pacifico',
-              ),
-            ),
-
-            const Text(
-              "Flutter Developer",
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.w400,
-                color: Colors.white,
-                letterSpacing: 1.5,
-              ),
-            ),
-            Container(
-              margin: const EdgeInsets.only(top: 6, bottom: 24),
-              height: 1.5,
-              width: 220,
-              color: Colors.white,
-            ),
-
-            const ContactCardWidget(
-              icon: Icons.phone_outlined,
-              text: '0 227 123 456',
-            ),
-            const SizedBox(height: 20),
-            const ContactCardWidget(
-              icon: Icons.mail_outlined,
-              text: 'turat@appitc.com',
-            ),
-          ],
         ),
       ),
     );

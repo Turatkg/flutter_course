@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import 'package:flutter_course/core/theme/course_colors.dart';
+import 'package:flutter_course/core/theme/course_theme.dart';
 import 'package:flutter_course/dice_app/dice_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -11,11 +13,8 @@ class DiceScreen extends StatefulWidget {
 }
 
 class _DiceScreenState extends State<DiceScreen> {
-  // Оң жана сол кубиктердин баптапкы маанилери (1 жана 2)
   int rightDice = 1;
   int leftDice = 2;
-
-  // кубиктерди рандом тандап алуу функциясы же кубиктерди ыргытуучу функция
 
   void kubiktiYrgyt() {
     setState(() {
@@ -26,34 +25,63 @@ class _DiceScreenState extends State<DiceScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final total = leftDice + rightDice;
+
     return Scaffold(
-      backgroundColor: const Color(0xffffe93b),
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 8,
-        centerTitle: true,
-        title: Text(
-          'Тапшырма 5',
-          style: TextStyle(
-            fontSize: 24,
-            fontWeight: FontWeight.w600,
-            color: Colors.black,
-          ),
-        ),
-      ),
-      body: Center(
+      appBar: AppBar(title: const Text('Dice App')),
+      body: SafeArea(
         child: Padding(
-          padding: const EdgeInsetsGeometry.symmetric(horizontal: 16),
-          child: Row(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              // Image.asset ордуна SvgPicture.asset колдонобуз
-              DiceWidget(diceNumber: leftDice, onTap: kubiktiYrgyt),
-              const SizedBox(width: 16),
-              DiceWidget(diceNumber: rightDice, onTap: kubiktiYrgyt),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
+                decoration: BoxDecoration(
+                  color: CourseColors.primarySoft,
+                  borderRadius: BorderRadius.circular(CourseRadius.pill),
+                  border: Border.all(color: CourseColors.primaryBorder),
+                ),
+                child: Text(
+                  'Жалпы сумма: $total',
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    color: CourseColors.primaryDark,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 24),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 28,
+                ),
+                decoration: CourseDecorations.heroCard(),
+                child: Row(
+                  children: [
+                    DiceWidget(diceNumber: leftDice, onTap: kubiktiYrgyt),
+                    const SizedBox(width: 12),
+                    DiceWidget(diceNumber: rightDice, onTap: kubiktiYrgyt),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 28),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton.icon(
+                  onPressed: kubiktiYrgyt,
+                  icon: const Icon(Icons.casino_outlined),
+                  label: const Text('Кубик ыргытуу'),
+                ),
+              ),
             ],
           ),
         ),
       ),
-    ); // Негизги экрандын каркасы, бирок мунун ичи өзү бош
+    );
   }
 }
