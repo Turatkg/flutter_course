@@ -3,6 +3,7 @@ import 'package:flutter_course/country_quiz/screens/continents_screen.dart';
 import 'package:flutter_course/dice_app/dice_screen.dart';
 import 'package:flutter_course/flash_chat/screens/welcome_screen.dart';
 import 'package:flutter_course/im_rich/im_rich.dart';
+import 'package:flutter_course/news_app/screens/news_home_screen.dart';
 import 'package:flutter_course/quiz_app/quiz_screen.dart';
 import 'package:flutter_course/visit_card/visit_card_screen.dart';
 import 'package:flutter_course/xylophone_app/xylophone_screen.dart';
@@ -115,7 +116,7 @@ class CourseAppItem {
       subtitle: "11-сабак. Жаңылыктар порталы",
       icon: Icons.newspaper_outlined,
       color: Color(0xff2563eb),
-      pageBuilder: (_) => const CounterScreen(),
+      pageBuilder: (_) => const NewsHomeScreen(),
     ),
   ];
 }
